@@ -1,22 +1,32 @@
-# Hotel Booking Analysis
+# Hotel Booking Analysis & Cancellation Prediction
 
-A data analysis project exploring hotel booking patterns, cancellations, customer behavior, and revenue performance using Python.
+A data analysis and machine learning project that explores hotel booking patterns, customer behavior, revenue performance, and booking cancellations using Python.
 
 ## Project Overview
 
-This project analyzes hotel booking data to identify important trends and patterns in customer reservations. It focuses on understanding booking cancellations, comparing City Hotels and Resort Hotels, exploring customer preferences, and analyzing room pricing.
+This project analyzes hotel booking data to identify important trends and patterns in customer reservations.
 
-The goal is to generate meaningful business insights that can help hotels improve booking strategies and decision-making.
+It focuses on understanding booking cancellations, comparing City Hotels and Resort Hotels, exploring customer preferences, analyzing room pricing, and predicting whether a booking is likely to be cancelled using machine learning.
 
-## Objectives
+The project combines Exploratory Data Analysis (EDA) with predictive modelling to generate meaningful business insights that can help hotels improve booking strategies and decision-making.
 
+## Project Objectives
+
+### Data Analysis
 - Analyze hotel booking patterns.
 - Understand booking cancellation behavior.
 - Compare City Hotels and Resort Hotels.
 - Explore Average Daily Rate (ADR) trends.
 - Analyze customer types and market segments.
 - Estimate revenue from completed stays.
-- Generate actionable business insights.
+- Identify important business insights.
+
+### Machine Learning
+- Develop a machine learning model to predict booking cancellations.
+- Prepare features for machine learning.
+- Train and evaluate multiple classification algorithms.
+- Compare model performance.
+- Select and save the best-performing model.
 
 ## Tools and Technologies
 
@@ -25,99 +35,175 @@ The goal is to generate meaningful business insights that can help hotels improv
 - NumPy
 - Matplotlib
 - Seaborn
+- Scikit-learn
 - Jupyter Notebook
 - VS Code
+- Joblib
+- Git and GitHub
 
 ## Project Structure
 
 ```text
-Hotel-Project/
+hotel-intelligence/
 │
 ├── data/
 │   ├── raw/
 │   │   └── hotel_bookings.csv
+│   │
 │   └── cleaned/
 │       └── hotel_bookings_clean.csv
 │
 ├── notebooks/
-│   └── hotel_booking_analysis.ipynb
+│   ├── hotel_booking_analysis.ipynb
+│   └── hotel_cancellation_prediction.ipynb
+│
+├── models/
+│   └── hotel_cancellation_model.pkl
+│
+├── visualization/
 │
 ├── src/
-├── visualization/
+│
 └── README.md
 ```
 
-## Data Cleaning
+## Dataset
 
-The dataset was cleaned and prepared for analysis through:
+The project uses a hotel booking dataset containing reservation details for City Hotels and Resort Hotels.
 
-- Handling missing values.
-- Removing duplicate records.
-- Checking invalid numerical values.
-- Examining unrealistic guest counts and room prices.
-- Performing data quality validation.
+The cleaned dataset contains:
 
-**Final cleaned dataset:**
-- Rows: 87,378
-- Columns: 35
+- 87,378 booking records
+- 35 columns
 
-## Key Findings
+The dataset includes information about booking dates, customer types, room types, market segments, pricing, and cancellation status.
 
-- Overall booking cancellation rate was approximately 27.5%.
+## Data Analysis
+
+Exploratory Data Analysis was performed to understand booking patterns and customer behavior.
+
+### Key Findings
+
+- Overall cancellation rate was approximately 27.48%.
 - City Hotels had a higher cancellation rate than Resort Hotels.
-- August recorded the highest monthly cancellation rate at approximately 32.18%.
+- August recorded the highest monthly cancellation rate.
 - Longer booking lead times were associated with higher cancellation rates.
-- Online Travel Agencies (Online TA) generated the highest booking volume.
-- Transient customers had the highest average ADR.
-- City Hotels generated higher estimated revenue from completed stays.
+- Online Travel Agents contributed the highest booking volume.
+- Transient customers had the highest Average Daily Rate (ADR).
 
-## Analysis Performed
+### Business Insights
 
-1. Dataset exploration
-2. Data cleaning and preprocessing
-3. Exploratory Data Analysis (EDA)
-4. Booking cancellation analysis
-5. Lead time analysis
-6. Customer behavior analysis
-7. Market segment analysis
-8. ADR analysis
-9. Revenue analysis
-10. Final business insights
+The analysis suggests that hotels can benefit from monitoring bookings with longer lead times, understanding cancellation patterns across customer segments, and improving booking strategies to reduce revenue uncertainty.
 
-## How to Run
+## Machine Learning – Cancellation Prediction
 
-Clone this repository:
+A classification model was developed to predict whether a hotel booking would be cancelled.
 
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+### Target Variable
+
+`is_canceled`
+
+- 0 – Booking Not Cancelled
+- 1 – Booking Cancelled
+
+### Machine Learning Workflow
+
+1. Loaded the cleaned dataset.
+2. Selected relevant features and target variable.
+3. Identified categorical and numerical features.
+4. Applied missing-value imputation.
+5. Used One-Hot Encoding for categorical features.
+6. Applied Standard Scaling to numerical features.
+7. Split the dataset into training and testing sets (80:20).
+8. Trained three classification algorithms.
+9. Evaluated and compared model performance.
+10. Saved the best-performing model using Joblib.
+
+### Models Trained
+
+1. Logistic Regression
+2. Decision Tree Classifier
+3. Random Forest Classifier
+
+### Model Performance Comparison
+
+| Model | Accuracy | Cancellation Precision | Cancellation Recall | Cancellation F1-score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 74.49% | 52% | 77% | 62% |
+| Decision Tree | 74.59% | 52% | 86% | 65% |
+| Random Forest | 75.72% | 54% | 84% | 66% |
+
+### Best Performing Model: Random Forest
+
+Random Forest achieved the highest overall accuracy among the three tested models.
+
+**Performance:**
+- Accuracy: 75.72%
+- Cancellation Precision: 54%
+- Cancellation Recall: 84%
+- Cancellation F1-score: 66%
+
+The model correctly identified 4,031 out of 4,802 actual cancelled bookings in the test dataset.
+
+### Model Saving
+
+The trained Random Forest model was saved using Joblib.
+
+```text
+models/hotel_cancellation_model.pkl
 ```
 
-Navigate to the project folder:
+This allows the model to be loaded and reused for future predictions without retraining.
+
+## How to Run the Project
+
+### 1. Clone the Repository
 
 ```bash
-cd Hotel-Project
+git clone https://github.com/anjalibisht0600/hotel-booking-analysis.git
 ```
 
-Install the required libraries:
+### 2. Navigate to the Project Folder
 
 ```bash
-pip install pandas numpy matplotlib seaborn jupyter
+cd hotel-booking-analysis
 ```
 
-Start Jupyter Notebook:
+### 3. Install Required Libraries
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter joblib
+```
+
+### 4. Open Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open `notebooks/hotel_booking_analysis.ipynb` and run all cells.
+### 5. Run the Notebooks
+
+Run the notebooks in the following order:
+
+1. `hotel_booking_analysis.ipynb`
+2. `hotel_cancellation_prediction.ipynb`
+
+**Note:** The cleaned dataset is generated by the analysis notebook and used by the machine learning notebook.
 
 ## Conclusion
 
-This project demonstrates Python-based data analysis to understand hotel booking behavior, identify cancellation patterns, explore pricing trends, and generate meaningful business insights.
+This project combines data analysis and machine learning to explore hotel booking behavior and predict potential booking cancellations.
 
-It provides a foundation for further work in hotel demand forecasting and booking cancellation prediction.
+The analysis provides insights into customer preferences, cancellation trends, and revenue performance.
 
-## Author
+Among the three machine learning algorithms tested, Random Forest achieved the best overall performance with 75.72% accuracy and 84% recall for cancelled bookings.
 
-Created as a data analytics portfolio project.
+The project demonstrates how data analysis and machine learning can support better decision-making in the hospitality industry.
+
+---
+
+**Author:** Anjali Bisht
+
+**Project Type:** Data Analysis & Machine Learning
+
+**Domain:** Hospitality Analytics
